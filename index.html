@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuéntrame · Feliz Año Nuevo</title>
+
+  <!-- Fuentes suaves de Google (opcional: si no hay internet, quedan las fuentes de respaldo). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="shooting-star one"></div>
+    <div class="shooting-star two"></div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <aside class="spotify-player" id="spotifyPlayer" aria-label="Reproductor de música" aria-hidden="true">
+    <iframe
+      data-testid="embed-iframe"
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/00kIWJu9IHiQ6i0qJAU0Z9?utm_source=generator&amp;theme=0&amp;si=687560b80392438c"
+      width="100%"
+      height="80"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+      title="Canción de fondo de Spotify"
+    ></iframe>
+  </aside>
+
+  <main class="page">
+    <section class="card" aria-live="polite">
+      <div class="screen welcome active" id="welcomeScreen">
+        <div class="welcome-copy">
+          <span class="eyebrow">31 de diciembre ✦</span>
+          <h1>Encuéntrame</h1>
+          <p class="intro">
+            Faltan tres días para que acabe el año y deseo abrazarte antes de que termine.
+            Antes de despedirlo, resuelve mis 8 estrellitas en orden. Solo la última revelará dónde estoy. posdata: si te sabes las respuestas y no necesitas pistas toca igual las pistas jeje
+          </p>
+          <button class="primary-button" id="startButton" type="button">Tocame oziozi</button>
+        </div>
+
+        <div class="character-frame">
+          <!-- [NOMBRE_ARCHIVO_MY_MELODY] Ruta recomendada: ./assets/my-melody.png -->
+          <img
+            class="character-img"
+            src="./assets/my-melody.png"
+            alt="My Melody"
+            onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+          >
+          <div class="fallback-name" hidden>My Melody</div>
+        </div>
+      </div>
+
+      <div class="screen game" id="gameScreen">
+        <header class="game-header">
+          <h2>Las 8 estrellas</h2>
+          <div class="progress">
+            <span id="progressText">0 de 8 resueltas</span>
+            <div class="progress-bar"><span id="progressFill"></span></div>
+          </div>
+        </header>
+
+        <div class="sky-map" id="skyMap">
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+          <div class="constellation" aria-hidden="true">
+            <svg viewBox="0 0 800 430" fill="none">
+              <path d="M112 125L232 275L360 103L456 232L576 120L688 262" stroke="white" stroke-width="1"/>
+              <circle cx="112" cy="125" r="3" fill="white"/>
+              <circle cx="232" cy="275" r="3" fill="white"/>
+              <circle cx="360" cy="103" r="3" fill="white"/>
+              <circle cx="456" cy="232" r="3" fill="white"/>
+              <circle cx="576" cy="120" r="3" fill="white"/>
+              <circle cx="688" cy="262" r="3" fill="white"/>
+            </svg>
+          </div>
+
+          <button class="map-point p1 current" type="button" aria-label="Estrella 1" data-point="0"><span class="star-number">1</span></button>
+          <button class="map-point p2 locked" type="button" aria-label="Estrella 2" data-point="1"><span class="star-number">2</span></button>
+          <button class="map-point p3 locked" type="button" aria-label="Estrella 3" data-point="2"><span class="star-number">3</span></button>
+          <button class="map-point p4 locked" type="button" aria-label="Estrella 4" data-point="3"><span class="star-number">4</span></button>
+          <button class="map-point p5 locked" type="button" aria-label="Estrella 5" data-point="4"><span class="star-number">5</span></button>
+          <button class="map-point p6 locked" type="button" aria-label="Estrella 6" data-point="5"><span class="star-number">6</span></button>
+          <button class="map-point p7 locked" type="button" aria-label="Estrella 7" data-point="6"><span class="star-number">7</span></button>
+          <button class="map-point p8 locked" type="button" aria-label="Estrella 8" data-point="7"><span class="star-number">8</span></button>
+
+          <aside class="riddle-panel" id="riddlePanel" aria-label="Acertijo">
+            <h3 id="riddleTitle">Estrella 1</h3>
+            <p id="riddleText"></p>
+            <form class="answer-row" id="answerForm">
+              <input id="answerInput" type="text" autocomplete="off" aria-label="Tu respuesta" placeholder="Escribe tu respuesta">
+              <button type="submit">Responder</button>
+            </form>
+            <div class="riddle-status" id="riddleStatus"></div>
+          </aside>
+        </div>
+
+        <footer class="game-footer">
+          <p class="message" id="gameMessage">Comienza con la primer estrellita, princesa. Las demás esperan su turno.</p>
+          <button class="hint-button" id="hintButton" type="button">Pistesita pisteriosa ♡</button>
+        </footer>
+      </div>
+
+      <div class="screen finale" id="finaleScreen">
+        <div class="cinematic-reveal" aria-hidden="true"></div>
+        <h2>¡Aquí ta tu pollitoooo! >:3</h2>
+        <p class="finale-subtitle">Te amo mi bebita.</p>
+
+        <div class="couple" aria-label="My Melody y Cinnamoroll celebrando">
+          <!-- [NOMBRE_ARCHIVO_MY_MELODY] Ruta: ./assets/my-melody.png -->
+          <img
+            class="melody"
+            src="./assets/my-melody.png"
+            alt="My Melody"
+            onerror="this.hidden=true"
+          >
+          <!-- [NOMBRE_ARCHIVO_CINNAMOROLL] Ruta: ./assets/cinnamoroll.png -->
+          <img
+            class="cinna"
+            src="./assets/cinnamoroll.png"
+            alt="Cinnamoroll"
+            onerror="this.hidden=true"
+          >
+        </div>
+
+        <article class="letter">
+          <p>
+            <!-- [CARTA_FINAL] Personaliza este mensaje -->
+            <!-- [NOMBRE DE ELLA]: Mi amor -->
+            Mi amor, quiero comenzar el año nuevo a tu lado. Gracias por llenar mi solitaria vida con tu ternura,
+            risas y magia. Que el próximo año nos regale más recuerdos juntos.
+          </p>
+          <p>Brindo por nosotros, por lo vivido y por todo lo que aún vamos a descubrir.</p>
+          <p class="signature">Con todo mi amor, <!-- [TU NOMBRE] --> Gabriel </p>
+          <div class="letter-actions">
+            <button class="primary-button" id="replayButton" type="button">Jugar de nuevo ↻</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="./game.js" defer></script>
+</body>
+</html>
